@@ -64,6 +64,16 @@ const VoteList: React.FC<VoteListProps> = ({ contract }) => {
     }
   };
 
+  // 格式化日期函数
+  const formatDate = (timestamp: number) => {
+    const date = new Date(timestamp * 1000);
+    return date.toLocaleDateString('zh-CN', { 
+      year: 'numeric', 
+      month: '2-digit', 
+      day: '2-digit' 
+    });
+  };
+
   if (isLoading) return <div className="status">加载中...</div>;
   if (error) return <div className="status error">{error}</div>;
 
@@ -82,7 +92,11 @@ const VoteList: React.FC<VoteListProps> = ({ contract }) => {
               <span>已投票: {vote.totalVotes}票</span>
             </div>
             <div className="vote-dates">
-              <div>投票时间: {new Date(vote.startTime*1000).toLocaleDateString()} - {new Date(vote.endTime*1000).toLocaleDateString()}</div>
+              <div className="vote-date-range">
+                <span className="vote-date-start">{formatDate(vote.startTime)}</span>
+                <span className="vote-date-separator">至</span>
+                <span className="vote-date-end">{formatDate(vote.endTime)}</span>
+              </div>
             </div>
           </article>
         ))}

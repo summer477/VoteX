@@ -17,4 +17,4 @@ export const VOTE_STATUS_LABELS: Record<VoteStatus, string> = {
 export const MIN_VOTE_DURATION_HOURS = 1; // 最小投票持续时间1小时
 
 // 投票合约地址
-export const CONTRACT_ADDRESS = '0x153b56D777F86F0Ea2deA06b81A81D84097edDdA';
+export const CONTRACT_ADDRESS = '0xC7E0F0c02E3F17b719ef9d90fb42199B4f7A052f';

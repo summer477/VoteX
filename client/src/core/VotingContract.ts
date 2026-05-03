@@ -42,7 +42,7 @@ export default class VotingContract {
 
     const win = window as any;
     if (!win.ethereum) {
-      throw new Error('请安装MetaMask');
+      throw new Error('请安装以太坊钱包（如 MetaMask 或 Talisman）');
     }
 
     this.provider = new BrowserProvider(win.ethereum);
